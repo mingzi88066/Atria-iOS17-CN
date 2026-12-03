@@ -20,6 +20,10 @@ killall -9 SpringBoard
 > 这是 rootless 插件（`.deb`），不是 IPA。越狱设备请用包管理器安装；
 > 若你确实需要 IPA，必须把 dylib 注入到宿主 App，属于另一套方案。
 
+> **arm64e 说明**：iOS 15 起「设置」App 以 arm64e 运行，偏好组件（PreferenceBundle）
+> 必须是 arm64e 切片，否则会报 `incompatible architecture (have 'arm64', need 'arm64e')`。
+> 本版本已修复该问题。
+
 ## 使用
 
 1. 3D 触控桌面图标，或在壁纸空白处连点三下，呼出 Atria 编辑器
