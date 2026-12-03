@@ -20,9 +20,30 @@ killall -9 SpringBoard
 > 这是 rootless 插件（`.deb`），不是 IPA。越狱设备请用包管理器安装；
 > 若你确实需要 IPA，必须把 dylib 注入到宿主 App，属于另一套方案。
 
-> **arm64e 说明**：iOS 15 起「设置」App 以 arm64e 运行，偏好组件（PreferenceBundle）
-> 必须是 arm64e 切片，否则会报 `incompatible architecture (have 'arm64', need 'arm64e')`。
-> 本版本已修复该问题。
+### 关于 arm64e
+
+iOS 15 起「设置」App 以 arm64e 运行，它加载的偏好组件（PreferenceBundle）必须是 arm64e 切片，
+否则会报：
+
+```
+incompatible architecture (have 'arm64', need 'arm64e')
+```
+
+`1.4.2-cn1` 及更早版本只有 arm64 切片，因此在 A12 及以上设备上设置面板无法打开。
+`1.4.2-cn2` 已修复，两个二进制均为 **arm64 + arm64e 双架构**：
+
+| 组件 | 架构 | 说明 |
+|---|---|---|
+| `Atria.dylib` | arm64 + arm64e | 注入 SpringBoard |
+| `AtriaPrefs` | arm64 + arm64e | 偏好面板，必须含 arm64e |
+
+arm64e 切片的 cpusubtype 为 `0x80000002`（正版 arm64e ABI，非伪装标记），
+由 macOS runner 上的 Xcode 16.4 + Theos 原生编译产出。
+
+### 依赖
+
+偏好面板使用 `HBColorPickerTableCell`，链接 `@rpath/libcolorpicker.dylib`。
+若设置面板打不开且日志提示找不到该镜像，安装 `libcolorpicker` 包即可。
 
 ## 使用
 
@@ -33,18 +54,25 @@ killall -9 SpringBoard
 
 ## 构建
 
-仓库自带 GitHub Actions 工作流（macOS runner + Theos）：
+仓库自带 GitHub Actions 工作流 `.github/workflows/build.yml`（macOS 15 runner + Xcode 16.4 + Theos）：
 
-1. 打开 Actions 页面，启用工作流
-2. 手动运行 `Atria macOS baseline`
-3. 在 Artifacts 中下载 `.deb`
+1. 打开 Actions 页面，选择 `Atria macOS baseline`
+2. `Run workflow`（或推送后手动触发）
+3. 跑完后在 Artifacts 下载 `atria-ios17-baseline-*`
 
-本地构建需要 macOS + Xcode + Theos，或 Linux 版 Theos 工具链：
+工作流会校验两个二进制都含 `arm64` 与 `arm64e` 切片，缺失即失败，
+同时把架构、加载命令、依赖库、SHA-256 输出到 `build-report/`。
+
+本地构建需要 macOS + Xcode + Theos：
 
 ```bash
 export THEOS=~/theos
 make clean package FINALPACKAGE=1
 ```
+
+> Linux 上也能用 Theos + ld64.lld 交叉编译，但 lld 不会正确写入 arm64e 的
+> cpusubtype，产物只能通过修改 Mach-O 头伪造架构标记——这种方式无法通过
+> `dlopen_preflight` 之外的其他校验，**不建议用于发布**。
 
 ---
 
