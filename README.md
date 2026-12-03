@@ -6,9 +6,11 @@ Atria 的 iOS 17 非官方移植分支（原作者 ren7995，iOS 17 修复与维
 - 已汉化：设置面板全部条目与说明、编辑器设置名、3D 触控快捷菜单、首次引导浮层、欢迎语、启动页、导入/导出弹窗
 - 仅确认支持 iOS 17.1.1 - 17.3.1；iOS 18 及以上会崩溃进入安全模式
 
-## 安装
+## 下载安装
 
-在 Sileo / Zebra 中安装构建产物 `me.lau.atria_1.4.2-cn1_iphoneos-arm64.deb`，或命令行：
+直接下载：[Atria_1.4.2-cn1_iphoneos-arm64.deb](https://github.com/mingzi88066/Atria-iOS17-CN/releases/download/v1.4.2-cn1/Atria_1.4.2-cn1_iphoneos-arm64.deb)
+
+在 Sileo / Zebra 中安装该 deb，或命令行：
 
 ```bash
 dpkg -i me.lau.atria_1.4.2-cn1_iphoneos-arm64.deb
