@@ -20,13 +20,13 @@
 
     ARITweakManager *manager = [ARITweakManager sharedInstance];
     if(![manager boolValueForKey:ARIDidSplashPreferenceKey]) {
-        ARISplashViewController *splash = [[ARISplashViewController alloc] initWithSubtitle:@"Getting started"];
-        [splash addEntry:@"3D touch an icon or triple tap your wallpaper to edit layout" image:[UIImage systemImageNamed:[manager firmwareVersion] >= 14 ? @"square.grid.3x3.fill.square" : @"square"]];
-        [splash addEntry:@"Drag the slider on the editor to see changes in real-time" image:[UIImage systemImageNamed:@"slider.horizontal.3"]];
-        [splash addEntry:@"Tap the label underneath the slider and type in a value for precise control" image:[UIImage systemImageNamed:@"wand.and.rays"]];
-        [splash addEntry:@"Tap this icon on the editor to edit layout for the current page only" image:[UIImage systemImageNamed:@"doc"]];
-        [splash addEntry:@"See the preference pane in the Settings app for even more options" image:[UIImage systemImageNamed:[manager firmwareVersion] >= 14 ? @"gearshape" : @"gear"]];
-        [splash addEntry:@"If you encounter a bug, don't hesitate to report it! Please include your device and iOS version." image:[UIImage systemImageNamed:[manager firmwareVersion] >= 14 ? @"ladybug" : @"ant"]];
+        ARISplashViewController *splash = [[ARISplashViewController alloc] initWithSubtitle:@"开始使用"];
+        [splash addEntry:@"3D 触控图标，或在壁纸空白处连点三下即可编辑布局" image:[UIImage systemImageNamed:[manager firmwareVersion] >= 14 ? @"square.grid.3x3.fill.square" : @"square"]];
+        [splash addEntry:@"拖动编辑器里的滑块，实时查看效果" image:[UIImage systemImageNamed:@"slider.horizontal.3"]];
+        [splash addEntry:@"点按滑块下方的数值并输入，可精确微调" image:[UIImage systemImageNamed:@"wand.and.rays"]];
+        [splash addEntry:@"点按编辑器上的这个图标，可只修改当前页的布局" image:[UIImage systemImageNamed:@"doc"]];
+        [splash addEntry:@"在「设置」的 Atria 面板中还有更多选项" image:[UIImage systemImageNamed:[manager firmwareVersion] >= 14 ? @"gearshape" : @"gear"]];
+        [splash addEntry:@"遇到问题欢迎反馈，请附上设备型号与 iOS 版本。" image:[UIImage systemImageNamed:[manager firmwareVersion] >= 14 ? @"ladybug" : @"ant"]];
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 1.0 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
             [[objc_getClass("SBIconController") sharedInstance] presentViewController:splash animated:YES completion:nil];
         });

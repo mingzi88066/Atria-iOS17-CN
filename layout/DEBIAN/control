@@ -1,14 +1,16 @@
 Package: me.lau.atria
-Name: Atria
-Version: 1.4.1-sgdnfix2
+Name: Atria 中文版
+Version: 1.4.2-cn1
 Architecture: iphoneos-arm64
-Description: Unofficial Atria fork by s-gdn to fix editor functionality on iOS 17. No more safe mode crashes.
+Description: Atria 简体中文汉化版（基于 s-gdn 的 iOS 17 修复分支）。
+ 桌面布局编辑器：行列数、图标缩放、间距、内边距、程序坞、页面标签、背景模糊等。
  .
- Tested and confirmed working on iPhone 12, iOS 17.1.1, Dopamine 3.0.9 rootless.
- If not working on your device / version, please raise an issue at https://github.com/s-gdn/Atria-iOS17
+ 已完整汉化：设置面板、编辑器快捷菜单、引导页、弹窗提示。
+ 基于 s-gdn/Atria-iOS17 构建，适配 Dopamine 3 rootless 越狱。
+ 仅确认支持 iOS 17.1.1 - 17.3.1，iOS 18 及以上会进入安全模式。
  .
- All credits go to original creator of this amazing tweak ren7995.
-Maintainer: s-gdn
+ 原作者 ren7995，iOS 17 修复与维护 s-gdn，汉化 mingzi88066。
+Maintainer: mingzi88066
 Author: ren7995, s-gdn
 Section: Tweaks
 Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader, ws.hbang.alderis (>= 1.1)

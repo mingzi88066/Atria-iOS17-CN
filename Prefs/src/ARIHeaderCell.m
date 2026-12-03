@@ -30,7 +30,7 @@
         ]];
 
         UILabel *label = [[UILabel alloc] init];
-        label.text = @"Version " PACKAGE_VERSION " (" PACKAGE_TYPE ")";
+        label.text = @"版本 " PACKAGE_VERSION " (" PACKAGE_TYPE ")";
         label.numberOfLines = 0;
         label.font = [UIFont systemFontOfSize:14];
         label.textAlignment = NSTextAlignmentCenter;
